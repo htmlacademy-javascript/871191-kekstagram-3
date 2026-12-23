@@ -32,21 +32,25 @@ const getFilteredPhotos = (photos, filterId) => {
   return photos;
 };
 
-const initFilters = (photos) => {
+let allPhotos = [];
+const initFilters = (loadedPhotos) => {
+  allPhotos = loadedPhotos;
   filters.classList.remove('img-filters--inactive');
-  const updatePictures = debounce((filterId) => {
-    picturesContainer.querySelectorAll('.picture').forEach((picture) => picture.remove());
-    renderPictures(getFilteredPhotos(photos, filterId));
-  }, FILTER_DELAY);
-  filters.addEventListener('click', (evt) => {
-    const button = evt.target.closest('.img-filters__button');
-    if (!button || button.classList.contains('img-filters__button--active')) {
-      return;
-    }
-    filters.querySelector('.img-filters__button--active').classList.remove('img-filters__button--active');
-    button.classList.add('img-filters__button--active');
-    updatePictures(button.id);
-  });
 };
+
+const updatePictures = debounce((filterId) => {
+  picturesContainer.querySelectorAll('.picture').forEach((picture) => picture.remove());
+  renderPictures(getFilteredPhotos(allPhotos, filterId));
+}, FILTER_DELAY);
+filters.addEventListener('click', (evt) => {
+  const button = evt.target.closest('.img-filters__button');
+  if (!button || button.classList.contains('img-filters__button--active')) {
+    return;
+  }
+  filters.querySelector('.img-filters__button--active').classList.remove('img-filters__button--active');
+  button.classList.add('img-filters__button--active');
+  updatePictures(button.id);
+});
+
 
 export { initFilters };

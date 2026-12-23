@@ -38,7 +38,7 @@ slider.noUiSlider.on('update', () => {
   if (currentEffect === 'none') {
     return;
   }
-  const value = slider.noUiSlider.get();
+  const value = Number(slider.noUiSlider.get());
   const { filter, unit } = effectSettings[currentEffect];
   effectValue.value = value;
   preview.style.filter = `${filter}(${value}${unit})`;

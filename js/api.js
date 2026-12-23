@@ -8,6 +8,6 @@ const checkResponse = (response) => {
 };
 
 const getData = () => fetch(`${BASE_URL}/data`).then(checkResponse).then((response) => response.json());
-const sendData = (body) => fetch(BASE_URL, { method: 'POST', body }).then(checkResponse);
+const sendData = (body) => fetch(`${BASE_URL}/`, { method: 'POST', body }).then(checkResponse);
 
 export { getData, sendData };
